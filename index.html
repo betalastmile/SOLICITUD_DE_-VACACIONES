@@ -219,7 +219,7 @@ function nuevoFolio() {
   TOKEN_ENVIO = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   $("folioDisplay").textContent = "ASIGNANDO...";
   if (!CONFIG.URL) { $("folioDisplay").textContent = "SE ASIGNA AL ENVIAR"; return; }
-  fetch(CONFIG.URL + "?accion=folio").then(function (r) { return r.json(); }).then(function (d) {
+  fetch(CONFIG.URL + "?accion=folio&form=vacaciones").then(function (r) { return r.json(); }).then(function (d) {
     $("folioDisplay").textContent = (d && d.ok && d.folio) ? d.folio : "SE ASIGNA AL ENVIAR";
   }).catch(function () { $("folioDisplay").textContent = "SE ASIGNA AL ENVIAR"; });
 }
@@ -338,7 +338,7 @@ function enviar() {
   AUTOCAMPOS.concat(REQUERIDOS).forEach(function (id) { reg[id] = $(id).value.trim(); });   // fechas en AAAA-MM-DD
   $("btnEnviar").disabled = true; setStatus("Enviando...", "");
   // text/plain evita el preflight de CORS; el script devuelve JSON con el resultado
-  fetch(CONFIG.URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "registrar", token: TOKEN_ENVIO, registro: reg }) })
+  fetch(CONFIG.URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "registrar", form: "vacaciones", token: TOKEN_ENVIO, registro: reg }) })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.ok) throw new Error((d && d.error) || "Respuesta inválida del script");
